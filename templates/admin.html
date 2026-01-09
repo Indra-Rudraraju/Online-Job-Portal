@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Admin Panel – Post Job</h2>
+
+<form method="post">
+    <input type="text" name="title" placeholder="Job Title" required>
+
+    <input type="text" name="company" placeholder="Company Name" required>
+
+    <textarea name="description"
+              rows="6"
+              placeholder="Enter job details"
+              required></textarea>
+
+    <button type="submit">Post Job</button>
+</form>
+
+<p>
+    <a href="/jobs">View Jobs |</a> 
+    <a href="/admin-applications"> View Applied Candidates |</a>
+    <a href="/logout"> Logout</a>
+</p>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Applied Candidates</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Applied Candidates</h2>
+
+{% if applications|length == 0 %}
+    <p>No applications yet.</p>
+{% endif %}
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <tr>
+        <th>Job Title</th>
+        <th>Candidate Username</th>
+    </tr>
+
+    {% for app in applications %}
+    <tr>
+        <td>{{ app[0] }}</td>
+        <td>{{ app[1] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<p>
+    <a href="/admin">Back to Admin Panel</a> |
+    <a href="/logout">Logout</a>
+</p>
+
+</body>
+</html>

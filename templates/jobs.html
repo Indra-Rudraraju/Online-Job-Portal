@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Jobs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Available Jobs</h2>
+
+{% if jobs|length == 0 %}
+    <p>No jobs available yet.</p>
+{% endif %}
+
+{% for job in jobs %}
+<div class="job">
+    <h3>{{ job[1] }}</h3>
+    <p><b>Company:</b> {{ job[2] }}</p>
+
+    <!-- Keeps step-by-step formatting -->
+    <p style="white-space: pre-line;">{{ job[3] }}</p>
+
+    <a href="/apply/{{ job[0] }}">Apply</a>
+</div>
+{% endfor %}
+
+<p>
+    <a href="/logout">Logout</a>
+</p>
+
+</body>
+</html>
